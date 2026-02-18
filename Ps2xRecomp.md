@@ -20,6 +20,22 @@ The recompiler generates explicit placeholders like:
 
 This makes it obvious what still needs manual work or runtime support.
 
+#### When to Use `stubs`, `skip`, Syscall Impl, or Override
+
+Use `stubs` (`handler@addr`) when:
+
+* You know the address and want to route it to an existing runtime handler.
+
+Use `skip` when:
+
+* You want an explicit TODO wrapper for now.
+* It will call `ps2_stubs::TODO_NAMED(...)` and return an error-like value.
+
+Implement/extend `ps2_syscalls` when:
+
+* Runtime logs show unknown numeric syscalls (`[Syscall TODO] ...`).
+* Behavior is kernel-style and keyed by syscall IDs.
+
 ### `[general]` keys
 
 - `general.input`: path to the source ELF.
