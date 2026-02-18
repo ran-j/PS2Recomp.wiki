@@ -102,7 +102,7 @@ You typically need to confirm:
 - Functions that should be **skipped** are actually skipped.
 - Required **patches** are correct and we are not removing important things.
 
-#### How to Infer What an Unknown `sub_xxx` Should Do
+### How to Infer What an Unknown `sub_xxx` Should Do
 
 You usually cannot infer semantics from address alone. You combine static and dynamic clues:
 
