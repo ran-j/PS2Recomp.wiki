@@ -102,4 +102,32 @@ You typically need to confirm:
 - Functions that should be **skipped** are actually skipped.
 - Required **patches** are correct and we are not removing important things.
 
+#### How to Infer What an Unknown `sub_xxx` Should Do
+
+You usually cannot infer semantics from address alone. You combine static and dynamic clues:
+
+Static clues:
+
+* Caller context: inspect all callsites to that address.
+* Arguments: what goes in `$a0..$a3`.
+* Return contract: how caller checks `$v0` (zero/non-zero, pointer, negative error).
+* Side effects: writes to known structures, DMA/GS/VIF regions, file paths, RPC payloads.
+* Nearby strings/constants: paths (`cdrom0:`), format strings, module names.
+
+Dynamic clues:
+
+* Stub fallback logs show `name`, `PC`, `RA`, and args.
+* Syscall TODO logs show encoded syscall and register state.
+* Runtime logs show repeated PC (spin), unresolved function addresses, and thread state.
+
+Practical strategy:
+
+1. First try existing runtime handlers (`sceCdRead`, `fio*`, `Sif*`, etc.).
+2. If uncertain, use `ret0`/`ret1`/`reta0` to test whether behavior is just a probe.
+3. If game progresses, replace temporary return stubs with real behavior later.
+4. If game breaks/hangs, implement real semantics (or a targeted override).
+
+
 Once the generated code builds cleanly and your `stubs/skip/patches` configuration is correct, you can proceed to the **runtime** stage.
+
+
