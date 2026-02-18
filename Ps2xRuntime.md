@@ -102,6 +102,32 @@ int main(int argc, char *argv[])
 }
 ```
 
+## Getting Unstuck: Symptom -> Action
+
+Symptom: `Warning: Function at address 0x... not found`
+
+* Ensure generated `register_functions.cpp` is actually compiled into runner.
+* Ensure `registerAllFunctions(runtime)` is called before `loadELF`.
+* If address is valid but missing, add address binding or override registration for that address.
+
+Symptom: `Warning: Unimplemented PS2 stub called. name=...`
+
+* Add/adjust `general.stubs` mapping for stripped address.
+* Or implement that stub in `ps2xRuntime/src/lib/stubs/...`.
+
+Symptom: `[Syscall TODO] ...`
+
+* Implement numeric syscall path in `ps2xRuntime/src/lib/ps2_syscalls.cpp` and related `syscalls/*.inl`.
+
+Symptom: `CPU is doing some work at PC 0x... PC not updating.`
+
+* You are likely in a loop/spin/wait path.
+* Open the generated function for that PC address (`sub_..._0x...cpp`) and inspect loop condition and called helpers.
+* Set debugger breakpoints in:
+  * `PS2Runtime::lookupFunction`
+  * `ps2_stubs::TODO_NAMED`
+  * `ps2_syscalls::TODO`
+
 ---
 
 ## Syscalls and stubs (important)
