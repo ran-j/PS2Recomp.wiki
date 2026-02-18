@@ -61,6 +61,15 @@ Typical layout used by this project:
 
 ---
 
+## Recommended Iteration Loop
+
+1. Run with minimal config and no aggressive skipping.
+2. Fix hard blockers first (`function not found`, syscall TODO, critical IO stubs).
+3. Use temporary return stubs only to classify call importance.
+4. Promote temporary fixes to real implementations.
+5. Move per-game hacks into game overrides keyed by ELF metadata.
+6. Re-test from cold boot after each batch.
+
 ## Minimal entry point example
 
 This is a minimal `main()` that loads the ELF, registers functions, and runs:
